@@ -1,0 +1,73 @@
+---
+title: Ink Theme Toggle
+description: A theme toggle that floods the page with liquid ink ribbons while switching between light and dark palettes.
+---
+
+import { InkThemeToggleDemo } from "@/components/demos/lazy-demos";
+
+<ComponentPreview name="ink-theme-toggle">
+  <InkThemeToggleDemo />
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://frame-ui.example.com/r/ink-theme-toggle.json
+```
+
+## Usage
+
+Mount one `InkThemeProvider` per document, then render `InkThemeToggle` anywhere inside it. The provider applies `dark` and `data-theme="dark"` to `<html>` and expects your application to own the light and dark palette.
+
+```tsx
+import {
+  InkThemeProvider,
+  InkThemeToggle,
+} from "@/components/ui/ink-theme-toggle";
+
+export function Root({ children }: { children: React.ReactNode }) {
+  return (
+    <InkThemeProvider>
+      <InkThemeToggle showLabel />
+      {children}
+    </InkThemeProvider>
+  );
+}
+```
+
+The transition automatically falls back to an instant theme swap when the user prefers reduced motion, the document is hidden, or the browser lacks the required canvas features. Labels can be preserved above the ink layer with `data-ink-preserve`.
+
+## API
+
+### `InkThemeProvider`
+
+| Prop               | Type                | Default                             |
+| ------------------ | ------------------- | ----------------------------------- |
+| `defaultTheme`     | `"light" \| "dark"` | `"light"`                           |
+| `storageKey`       | `string`            | `"ink-theme"`                       |
+| `persist`          | `boolean`           | `true`                              |
+| `preserveSelector` | `string`            | `"img, video, [data-ink-preserve]"` |
+| `children`         | `ReactNode`         | —                                   |
+
+Set `persist={false}` when another provider (such as `next-themes`) already owns the document theme and its storage. The provider then uses `defaultTheme` on mount and never reads or writes `localStorage`.
+
+### `InkThemeToggle`
+
+| Prop        | Type      | Default |
+| ----------- | --------- | ------- |
+| `className` | `string`  | —       |
+| `showLabel` | `boolean` | `false` |
+
+`InkThemeToggle` forwards a ref and all standard button props (such as `id`, `title`, `disabled`, and `aria-label`). `ThemeToggle` is exported as an alias of `InkThemeToggle`.
+
+### `useInkTheme`
+
+Returns the current `theme`, a `ready` flag, `toggle(button)` for the animated transition, and `setTheme(theme)` for instant programmatic updates.
+
+### Helpers
+
+`transitionDuration(dark, mobile)` and `advanceProgress(progress, dark, elapsed, duration)` are exported for custom renderers and tests.
+
+## Credits
+
+Ink contour geometry adapted from [vishalkaithoju.com](https://vishalkaithoju.com).

@@ -92,6 +92,19 @@
           "target": "components/ui/segmented-control.tsx"
         }
       ]
+    },
+    {
+      "name": "ink-theme-toggle",
+      "type": "registry:ui",
+      "title": "Ink Theme Toggle",
+      "description": "A theme toggle with a full-page liquid ink transition between light and dark modes.",
+      "files": [
+        {
+          "path": "registry/new-york/ink-theme-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/ink-theme-toggle.tsx"
+        }
+      ]
     }
   ]
 }

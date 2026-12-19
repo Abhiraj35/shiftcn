@@ -12,6 +12,7 @@ import { CopyButton } from "@/components/copy-button";
 import {
   ActionButtonDemo,
   ButtonDemo,
+  InkThemeToggleDemo,
   PixelToastDemo,
   SocialLinksDemo,
 } from "@/components/demos/lazy-demos";
@@ -92,6 +93,7 @@ export const mdxComponents = {
       {...props}
     />
   ),
+  InkThemeToggleDemo,
   Link: ({ className, ...props }: React.ComponentProps<typeof Link>) => (
     <Link
       className={cn("font-medium underline underline-offset-4", className)}

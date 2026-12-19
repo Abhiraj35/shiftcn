@@ -19,6 +19,11 @@ const loadHoldToConfirmDemo = async () => {
   return mod.HoldToConfirmDemo;
 };
 
+const loadInkThemeToggleDemo = async () => {
+  const mod = await import("@/components/demos/ink-theme-toggle-demo");
+  return mod.InkThemeToggleDemo;
+};
+
 const loadPixelToastDemo = async () => {
   const mod = await import("@/components/demos/pixel-toast-demo");
   return mod.PixelToastDemo;
@@ -55,6 +60,11 @@ export const ButtonDemo = dynamic(loadButtonDemo, {
 });
 
 export const HoldToConfirmDemo = dynamic(loadHoldToConfirmDemo, {
+  loading: DemoFallback,
+  ssr: false,
+});
+
+export const InkThemeToggleDemo = dynamic(loadInkThemeToggleDemo, {
   loading: DemoFallback,
   ssr: false,
 });
