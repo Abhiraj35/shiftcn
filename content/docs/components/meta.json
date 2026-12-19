@@ -8,6 +8,7 @@
     "pixel-toast",
     "hold-to-confirm",
     "pricing-toggle",
-    "segmented-control"
+    "segmented-control",
+    "ink-theme-toggle"
   ]
 }
