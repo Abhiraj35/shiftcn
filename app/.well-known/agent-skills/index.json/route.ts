@@ -12,9 +12,9 @@ export const GET = (request: Request) => {
       skills: [
         {
           description:
-            "Install and use components from the public Frame UI registry and documentation site.",
+            "Install and use components from the public ShiftCN registry and documentation site.",
           digest: siteAgentSkillDigest(),
-          name: "frame-ui-registry",
+          name: "shiftcn-registry",
           type: "skill-md",
           url: `${base}${ROUTES.AGENT_SKILLS_SITE_SKILL}`,
         },

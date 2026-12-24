@@ -8,7 +8,7 @@ export const SITE_AGENT_SKILL_MD = `# ${SITE.NAME}
 
 ## Summary
 
-Help users discover, inspect, and install components from the public Frame UI registry and its documentation site.
+Help users discover, inspect, and install components from the public ShiftCN registry and its documentation site.
 
 ## Registry
 

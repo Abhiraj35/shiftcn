@@ -7,7 +7,7 @@ export const Announcement = () => (
   <Badge asChild variant="secondary" className="bg-transparent">
     <Link href="/docs">
       <span className="flex size-2 rounded-full bg-blue-500" title="New" />
-      Explore Frame UI <ArrowRightIcon />
+      Explore ShiftCN <ArrowRightIcon />
     </Link>
   </Badge>
 );

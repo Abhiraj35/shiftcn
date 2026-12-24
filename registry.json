@@ -1,5 +1,5 @@
 {
-  "name": "Frame UI",
+  "name": "ShiftCN",
   "homepage": "https://github.com",
   "items": [
     {
@@ -103,6 +103,24 @@
           "path": "registry/new-york/ink-theme-toggle.tsx",
           "type": "registry:ui",
           "target": "components/ui/ink-theme-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tech-text",
+      "type": "registry:ui",
+      "title": "Tech Text",
+      "description": "An interactive canvas wordmark with outlined letter reveals, draggable glyphs, click kicks, and intro animations.",
+      "files": [
+        {
+          "path": "registry/new-york/tech-text.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/tech-text.jsx"
+        },
+        {
+          "path": "registry/new-york/tech-text.css",
+          "type": "registry:ui",
+          "target": "components/ui/tech-text.css"
         }
       ]
     }

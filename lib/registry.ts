@@ -14,6 +14,7 @@ export const readOptionalFromRoot = async (
 
 export const getRegistryUiSourceCandidates = ({ name }: { name: string }) => [
   path.join("registry", "new-york", `${name}.tsx`),
+  path.join("registry", "new-york", `${name}.jsx`),
 ];
 
 export const getDemoSource = (name: string): Promise<string | null> =>

@@ -27,7 +27,7 @@ export default function IndexPage() {
         <section className="container-wrapper relative z-10 flex min-h-[calc(100svh-var(--header-height)-var(--footer-height))] items-center">
           <div className="container flex flex-col items-center gap-5 py-16 text-center md:py-20 lg:py-24">
             <h1 className="max-w-4xl bg-linear-to-b from-foreground via-foreground to-foreground/65 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl md:text-6xl">
-              Frame UI
+              ShiftCN
             </h1>
 
             <p className="max-w-xl text-base text-muted-foreground sm:text-lg">

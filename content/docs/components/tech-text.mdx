@@ -1,0 +1,94 @@
+---
+title: Tech Text
+description: An interactive canvas wordmark with outlined letter reveals, draggable glyphs, click kicks, and intro animations.
+---
+
+import { TechTextDemo } from "@/components/demos/lazy-demos";
+
+<ComponentPreview name="tech-text">
+  <TechTextDemo />
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://shiftcn.example.com/r/tech-text.json
+```
+
+## Usage
+
+Give `TechText` a positioned container with a width and height. The component
+renders to a canvas and fills its container, shrinking the wordmark to fit.
+
+```tsx
+import TechText from "@/components/ui/tech-text";
+
+export function Wordmark() {
+  return (
+    <div style={{ width: "100%", height: "480px", position: "relative" }}>
+      <TechText
+        text="ShiftCN"
+        fontWeight={600}
+        fontSize={150}
+        reveal="letter"
+        dashLength={4}
+        dashGap={2}
+        specks={15}
+        intro="none"
+        introDuration={2}
+        clickKick
+        guides={false}
+      />
+    </div>
+  );
+}
+```
+
+The component includes its own stylesheet (`tech-text.css`) and has no external
+dependencies.
+
+## Interaction
+
+- Move the pointer over the wordmark to turn letters into dashed outlines.
+- Click a letter to kick it upward and ripple through its neighbours.
+- Drag a letter off the baseline and release it to watch it spring home.
+- Use `reveal="area"` to fade a circular reveal around the pointer, or
+  `reveal="off"` to keep every letter solid.
+- Use `intro` to play an entrance once the wordmark scrolls into view:
+  `type`, `assemble`, or `metrics`.
+- Motion automatically respects `prefers-reduced-motion`.
+
+## API
+
+### `TechText`
+
+| Prop            | Type                                          | Default          | Description                                                                                                                          |
+| --------------- | --------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `text`          | `string`                                      | `"ShiftCN"`     | The wordmark to render.                                                                                                              |
+| `fontFamily`    | `string`                                      | `""`             | Any font family loaded on the page. Leave empty to inherit the container font.                                                       |
+| `fontWeight`    | `number`                                      | `600`            | Weight of the wordmark.                                                                                                              |
+| `fontSize`      | `number`                                      | `150`            | Largest font size in px. The wordmark shrinks to fit narrower containers.                                                            |
+| `letterSpacing` | `number`                                      | `-0.05`          | Extra space between letters, in em.                                                                                                  |
+| `align`         | `"left" \| "center" \| "right"`               | `"center"`       | Where the wordmark sits across the container.                                                                                        |
+| `color`         | `string`                                      | `"currentColor"` | Colour of the letters and their outlines. Follows the surrounding text colour by default.                                            |
+| `accentColor`   | `string`                                      | `"currentColor"` | Colour of the selection frame, connector, specks, and labels.                                                                        |
+| `reveal`        | `"area" \| "letter" \| "off"`                 | `"letter"`       | `area` fades letters into outlines inside a pointer circle, `letter` outlines the active letter, and `off` keeps every letter solid. |
+| `reach`         | `number`                                      | `200`            | Radius around the pointer where letters turn into vector outlines, in px.                                                            |
+| `softness`      | `number`                                      | `0.7`            | How gradually the fill hands over to the outlines. `0` is a hard edge.                                                               |
+| `dashLength`    | `number`                                      | `4`              | Length of each outline dash, in px.                                                                                                  |
+| `dashGap`       | `number`                                      | `2`              | Space between outline dashes, in px.                                                                                                 |
+| `lineStyle`     | `"dashed" \| "solid"`                         | `"dashed"`       | How the outlines under the pointer are drawn. Only the outer silhouette is traced either way.                                        |
+| `strokeWidth`   | `number`                                      | `1.5`            | Thickness of the outline, in px.                                                                                                     |
+| `specks`        | `number`                                      | `15`             | Tiny squares that blink and respawn around the active letter, seeded per letter. `0` turns them off.                                 |
+| `selection`     | `boolean`                                     | `true`           | Frame the letter under the pointer. The frame glides from letter to letter.                                                          |
+| `labels`        | `boolean`                                     | `true`           | Label the frame with the letter and its size, or with its offset while dragged.                                                      |
+| `draggable`     | `boolean`                                     | `true`           | Let letters be dragged off the baseline. They spring back home on release.                                                           |
+| `bounce`        | `number`                                      | `0.4`            | How much a released letter overshoots on its way home, from `0` to `1`.                                                              |
+| `clickKick`     | `boolean`                                     | `true`           | Clicking a letter kicks it upward on its spring and sends a ripple through its neighbours.                                           |
+| `intro`         | `"none" \| "type" \| "assemble" \| "metrics"` | `"none"`         | Entrance played once the wordmark is in view.                                                                                        |
+| `introDuration` | `number`                                      | `2`              | Length of the intro, in seconds.                                                                                                     |
+| `guides`        | `boolean`                                     | `false`          | Rule the baseline, x-height, cap height, and descender across the wordmark while a letter is active.                                 |
+| `sweep`         | `boolean`                                     | `true`           | Sweep the reveal across the wordmark on its own while the pointer is away.                                                           |
+| `speed`         | `number`                                      | `1`              | Speed of the idle sweep.                                                                                                             |
+| `className`     | `string`                                      | `""`             | Extra classes on the container.                                                                                                      |
+| `style`         | `CSSProperties`                               | —                | Inline styles on the container (including explicit container sizing).                                                                |

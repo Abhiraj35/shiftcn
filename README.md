@@ -1,6 +1,6 @@
-# Frame UI
+# ShiftCN
 
-Frame UI is a collection of polished, accessible components for modern React
+ShiftCN is a collection of polished, accessible components for modern React
 interfaces. Components are distributed through a shadcn-compatible registry,
 so you can copy them into your application and customize them freely.
 
@@ -29,7 +29,7 @@ pnpm build
 ## Installing Components
 
 ```bash
-npx shadcn@latest add https://frame-ui.example.com/r/social-links.json
+npx shadcn@latest add https://shiftcn.example.com/r/social-links.json
 ```
 
 Browse the component documentation for usage examples and API details.
