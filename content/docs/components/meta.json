@@ -9,6 +9,7 @@
     "hold-to-confirm",
     "pricing-toggle",
     "segmented-control",
-    "ink-theme-toggle"
+    "ink-theme-toggle",
+    "tech-text"
   ]
 }

@@ -1,4 +1,4 @@
-export const FALLBACK_SITE_ORIGIN = "https://frame-ui.example.com" as const;
+export const FALLBACK_SITE_ORIGIN = "https://shiftcn.example.com" as const;
 
 const getBaseUrl = () => {
   if (process.env.NODE_ENV !== "production") {
@@ -32,7 +32,7 @@ export const SITE = {
     "tailwindcss",
     "npx shadcn add",
   ] as const,
-  NAME: "Frame UI",
+  NAME: "ShiftCN",
   OG_IMAGE: `${baseUrl}/og`,
   REGISTRY: baseUrl,
   URL: baseUrl,

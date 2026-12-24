@@ -1,8 +1,8 @@
 export const GITHUB = {
   branch: "main",
-  org: "github",
-  repo: "Frame-UI",
-  user: "Frame-UI",
+  org: "Abhiraj35",
+  repo: "shiftcn",
+  user: "Abhiraj35",
 } as const;
 
 const githubUrl = "https://github.com";

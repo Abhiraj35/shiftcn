@@ -44,6 +44,11 @@ const loadSocialLinksDemo = async () => {
   return mod.SocialLinksDemo;
 };
 
+const loadTechTextDemo = async () => {
+  const mod = await import("@/components/demos/tech-text-demo");
+  return mod.TechTextDemo;
+};
+
 /**
  * Code-split demo components. MDX pages (and the MDX component map) reference
  * these wrappers instead of importing each demo eagerly, so demo code only
@@ -85,6 +90,11 @@ export const SegmentedControlDemo = dynamic(loadSegmentedControlDemo, {
 });
 
 export const SocialLinksDemo = dynamic(loadSocialLinksDemo, {
+  loading: DemoFallback,
+  ssr: false,
+});
+
+export const TechTextDemo = dynamic(loadTechTextDemo, {
   loading: DemoFallback,
   ssr: false,
 });
